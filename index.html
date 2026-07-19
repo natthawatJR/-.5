@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindset Heroes: คู่มือกู้ใจวัยรุ่นป่วน (สุขศึกษา ป.5)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Kanit & Prompt -->
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Kanit', 'Prompt', sans-serif;
+            background: #f0f4f8;
+            overflow-x: hidden;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a5b4fc;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #818cf8;
+        }
+        .active-tab {
+            background-color: #4f46e5;
+            color: white;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+        }
+        .card-shadow {
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-indigo-50/50 min-h-screen flex flex-col">
+
+    <!-- Navigation & Header -->
+    <header class="bg-white border-b border-indigo-100 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="bg-indigo-600 text-white p-3 rounded-2xl shadow-md transform hover:rotate-6 transition-transform">
+                        <i class="fa-solid fa-face-laugh-beam text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl md:text-2xl font-extrabold text-indigo-900 tracking-wide">Mindset Heroes</h1>
+                        <p class="text-xs md:text-sm text-indigo-500 font-medium">สุขศึกษา ป.5: การเปลี่ยนแปลงด้านอารมณ์ (PBL)</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu Toggle Indicator -->
+                <span class="text-xs bg-indigo-100 text-indigo-700 px-3 py-1.5 rounded-full font-bold uppercase tracking-wider hidden md:inline-block">
+                    🏫 ประถมศึกษาปีที่ 5
+                </span>
+            </div>
+        </div>
+
+        <!-- Dynamic Responsive Menu Tabs -->
+        <div class="bg-white border-t border-indigo-50 shadow-inner">
+            <div class="max-w-7xl mx-auto px-2 overflow-x-auto">
+                <nav class="flex py-2.5 space-x-2 md:space-x-3 min-w-max justify-start md:justify-center" aria-label="Tabs">
+                    <button onclick="switchTab('home')" id="tab-home" class="active-tab flex items-center space-x-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200">
+                        <i class="fa-solid fa-house"></i>
+                        <span>1. หน้าแรก & ปัญหา</span>
+                    </button>
+                    <button onclick="switchTab('resources')" id="tab-resources" class="text-indigo-600 hover:bg-indigo-50 flex items-center space-x-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>2. แหล่งเรียนรู้</span>
+                    </button>
+                    <button onclick="switchTab('discussion')" id="tab-discussion" class="text-indigo-600 hover:bg-indigo-50 flex items-center space-x-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200">
+                        <i class="fa-solid fa-comments"></i>
+                        <span>3. พูดคุยแลกเปลี่ยน</span>
+                    </button>
+                    <button onclick="switchTab('solution')" id="tab-solution" class="text-indigo-600 hover:bg-indigo-50 flex items-center space-x-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <span>4. เสนอทางแก้ไข</span>
+                    </button>
+                    <button onclick="switchTab('assessment')" id="tab-assessment" class="text-indigo-600 hover:bg-indigo-50 flex items-center space-x-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span>5. ประเมินผลตนเอง</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ================= PAGE 1: HOME ================= -->
+        <div id="page-home" class="space-y-8">
+            <!-- Hero Banner -->
+            <div class="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-[2.5rem] text-white p-8 md:p-12 shadow-xl relative overflow-hidden">
+                <div class="absolute inset-0 bg-[url('https://placehold.co/1200x400/indigo/white?text=')] opacity-10 mix-blend-overlay"></div>
+                <div class="relative z-10 max-w-3xl">
+                    <span class="bg-amber-400 text-amber-950 font-extrabold text-xs px-3 py-1.5 rounded-full tracking-wider uppercase shadow-md inline-block mb-4">
+                        💡 เรียนรู้ผ่านปัญหา (PBL)
+                    </span>
+                    <h2 class="text-3xl md:text-5xl font-black mb-4 leading-tight">ภารกิจพิเศษ: ผู้เชี่ยวชาญวัยใส (Mindset Heroes)</h2>
+                    <p class="text-indigo-100 text-base md:text-lg font-light leading-relaxed mb-6">
+                        เมื่อร่างกายเริ่มก้าวสู่ช่วงอายุ 10-11 ปี ความหงุดหงิด ว้าวุ่น และกังวล มักโหมกระหน่ำเหมือนพายุพัดผ่าน! 
+                        เรามาร่วมมือกันทำภารกิจแก้ปัญหา เพื่อเปลี่ยนพายุร้ายให้กลายเป็นสายรุ้งที่สวยงามกันเถอะ!
+                    </p>
+                    <button onclick="switchTab('resources')" class="bg-white text-indigo-700 font-extrabold px-6 py-3 rounded-full hover:bg-amber-300 hover:text-amber-950 transition-all shadow-lg hover:scale-105 transform">
+                        เริ่มต้นค้นหาคำตอบ <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Trigger Event (ปัญหาจุดประกาย) -->
+            <section class="bg-white rounded-3xl p-6 md:p-10 border border-indigo-100 card-shadow">
+                <div class="flex items-center space-x-3 mb-6">
+                    <span class="text-3xl">🎯</span>
+                    <h3 class="text-2xl font-extrabold text-indigo-950">เรื่องเล่าจุดประกาย: "พายุอารมณ์ของ ข้าวปั้น และ ใบหม่อน"</h3>
+                </div>
+
+                <!-- Visual Storytelling Cards -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                    <!-- Character 1: ข้าวปั้น -->
+                    <div class="bg-red-50/50 rounded-2xl p-6 border-2 border-red-100 relative overflow-hidden">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-red-100 text-red-600 p-4 rounded-full text-3xl shrink-0 shadow-inner">
+                                <i class="fa-solid fa-face-angry"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-red-900 mb-2">"ข้าวปั้น" วัยรุ่นพลังร้อนไฟลุก</h4>
+                                <p class="text-red-700 text-sm leading-relaxed mb-4">
+                                    ช่วงนี้ข้าวปั้นวัย 11 ขวบ รู้สึกว่าตัวเองหงุดหงิดง่ายมาก ใครพูดอะไรก็ไม่เข้าหู พอคุณพ่อคุณแม่เตือนให้ไปทำการบ้านหรือทำความสะอาดห้อง ก็เผลอตวาดและปิดประตูดังปัง! พอใจเย็นลงก็มาเสียใจภายหลัง แต่ไม่รู้จะจัดการตัวเองยังไงดี และไม่อยากให้คนอื่นมองว่าเป็นเด็กก้าวร้าว
+                                </p>
+                                <span class="bg-red-100 text-red-800 text-xs px-2.5 py-1.5 rounded-md font-bold inline-block">
+                                    🚨 อาการหลัก: หงุดหงิดง่าย, ปิดประตูปัง, ควบคุมความโกรธไม่ได้
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Character 2: ใบหม่อน -->
+                    <div class="bg-sky-50/50 rounded-2xl p-6 border-2 border-sky-100 relative overflow-hidden">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-sky-100 text-sky-600 p-4 rounded-full text-3xl shrink-0 shadow-inner">
+                                <i class="fa-solid fa-face-sad-tear"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-sky-900 mb-2">"ใบหม่อน" วัยรุ่นเจ้าน้ำตากับความกังวล</h4>
+                                <p class="text-sky-700 text-sm leading-relaxed mb-4">
+                                    ใบหม่อนรู้สึกไม่มั่นใจในร่างกายตนเองเลย ช่วงนี้มีสิวขึ้นที่หน้าผาก ร่างกายสูงขึ้นผิดหูผิดตา และบางทีก็กลัวเพื่อนร่วมห้องแอบนินทาเรื่องกลิ่นตัว เมื่อวันก่อนแค่สอบวิชาเลขได้คะแนนน้อยลงนิดหน่อย น้ำตาก็ไหลพรากไม่หยุดจนเพื่อนๆ ตกใจ ตอนนี้ใบหม่อนเลยชอบเก็บตัวอยู่คนเดียวเงียบๆ
+                                </p>
+                                <span class="bg-sky-100 text-sky-800 text-xs px-2.5 py-1.5 rounded-md font-bold inline-block">
+                                    🚨 อาการหลัก: วิตกกังวลการเปลี่ยนแปลงร่างกาย, ขี้แย, ชอบเก็บตัว
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student Mission Description -->
+                <div class="bg-indigo-50 border-l-8 border-indigo-600 rounded-r-2xl p-6">
+                    <h4 class="text-lg font-extrabold text-indigo-900 mb-2">🎯 ภารกิจสูงสุดของ Mindset Heroes</h4>
+                    <p class="text-indigo-800 text-sm md:text-base leading-relaxed">
+                        จากการเปลี่ยนแปลงด้านร่างกายของวัยเรียนระดับ ป.5 ส่งผลต่อความวิตกกังวล และแสดงออกเป็นอารมณ์ที่หงุดหงิดง่าย อารมณ์แปรปรวน หรือเปราะบางเกินไป 
+                        <strong>ให้นักเรียนสวมบทบาทเป็น "ผู้เชี่ยวชาญวัยใส" มาร่วมเรียนรู้ ทำภารกิจ เสนอ "คู่มือกู้ใจสู้อารมณ์แปรปรวน"</strong> เพื่อช่วยเหลือข้าวปั้นและใบหม่อน รวมถึงใช้เป็นแผนรับมือสำหรับตนเองด้วย!
+                    </p>
+                </div>
+            </section>
+
+            <!-- 5 Steps of Problem-Solving (กระบวนการแก้ปัญหา) -->
+            <section class="bg-white rounded-3xl p-6 md:p-10 border border-indigo-100 card-shadow">
+                <h3 class="text-2xl font-extrabold text-indigo-950 mb-8 text-center">🏆 5 ขั้นตอนในการเคลียร์ภารกิจกู้ใจ</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
+                    <!-- Step 1 -->
+                    <div class="text-center p-4 bg-indigo-50/40 rounded-2xl border border-indigo-100">
+                        <div class="w-12 h-12 bg-indigo-600 text-white rounded-full flex items-center justify-center font-extrabold text-xl mx-auto mb-3 shadow-md">1</div>
+                        <h4 class="font-bold text-indigo-900 mb-1.5 text-sm">ตระหนักรู้ปัญหา</h4>
+                        <p class="text-indigo-600 text-xs">อ่านและวิเคราะห์พายุอารมณ์ของข้าวปั้นและใบหม่อน</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="text-center p-4 bg-indigo-50/40 rounded-2xl border border-indigo-100">
+                        <div class="w-12 h-12 bg-indigo-600 text-white rounded-full flex items-center justify-center font-extrabold text-xl mx-auto mb-3 shadow-md">2</div>
+                        <h4 class="font-bold text-indigo-900 mb-1.5 text-sm">ศึกษาค้นคว้า</h4>
+                        <p class="text-indigo-600 text-xs">เรียนรู้จิตวิทยา ป.5 จากวิดีโอและเอกสารความรู้</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="text-center p-4 bg-indigo-50/40 rounded-2xl border border-indigo-100">
+                        <div class="w-12 h-12 bg-indigo-600 text-white rounded-full flex items-center justify-center font-extrabold text-xl mx-auto mb-3 shadow-md">3</div>
+                        <h4 class="font-bold text-indigo-900 mb-1.5 text-sm">แลกเปลี่ยน</h4>
+                        <p class="text-indigo-600 text-xs">พิมพ์พูดคุย แชร์ประสบการณ์จริงกับเพื่อนๆ</p>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="text-center p-4 bg-indigo-50/40 rounded-2xl border border-indigo-100">
+                        <div class="w-12 h-12 bg-indigo-600 text-white rounded-full flex items-center justify-center font-extrabold text-xl mx-auto mb-3 shadow-md">4</div>
+                        <h4 class="font-bold text-indigo-900 mb-1.5 text-sm">เสนอวิธีแก้ปัญหา</h4>
+                        <p class="text-indigo-600 text-xs">สร้าง "คู่มือกู้ใจ" ในแบบฟอร์มแล้วส่งภารกิจ</p>
+                    </div>
+                    <!-- Step 5 -->
+                    <div class="text-center p-4 bg-indigo-50/40 rounded-2xl border border-indigo-100">
+                        <div class="w-12 h-12 bg-indigo-600 text-white rounded-full flex items-center justify-center font-extrabold text-xl mx-auto mb-3 shadow-md">5</div>
+                        <h4 class="font-bold text-indigo-900 mb-1.5 text-sm">สะท้อนคิด</h4>
+                        <p class="text-indigo-600 text-xs">ทำแบบประเมินอารมณ์ตนเองและสรุปคะแนน</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ================= PAGE 2: RESOURCES ================= -->
+        <div id="page-resources" class="space-y-8 hidden">
+            <div class="flex items-center justify-between">
+                <h2 class="text-3xl font-extrabold text-indigo-950 flex items-center space-x-2">
+                    <i class="fa-solid fa-book text-indigo-600"></i>
+                    <span>คลังความรู้ผู้เชี่ยวชาญวัยใส (Resources)</span>
+                </h2>
+                <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-3 py-1.5 rounded-full">ป.5 สุขศึกษา</span>
+            </div>
+
+            <!-- Video & Infographics Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Video Section -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-indigo-100 card-shadow flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold text-indigo-900 mb-4 flex items-center space-x-2">
+                            <span class="bg-red-100 text-red-600 w-8 h-8 rounded-full flex items-center justify-center text-xs">
+                                <i class="fa-brands fa-youtube"></i>
+                            </span>
+                            <span>วิดีโอศึกษาการปฏิบัติตนเมื่อเกิดการเปลี่ยนแปลงด้านจิตใจ อารมณ์ และสังคม</span>
+                        </h3>
+                        <!-- Responsive Video Embed Container -->
+                        <div class="relative pb-[56.25%] h-0 rounded-2xl overflow-hidden shadow-inner border border-indigo-50 bg-slate-900">
+                            <!-- Fallback secure Youtube embed -->
+                            <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/OYLBntbdb_I" title="การเปลี่ยนแปลงทางอารมณ์สุขศึกษา" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <div class="mt-4 bg-indigo-50 p-4 rounded-xl border border-indigo-100 text-xs text-indigo-700 flex items-start space-x-2">
+                        <i class="fa-solid fa-info-circle text-base mt-0.5"></i>
+                        <span><strong>คำแนะนำสำหรับนักเรียน:</strong> ดูวิดีโอนี้เพื่อจับใจความสำคัญว่า ฮอร์โมนส่งผลต่ออารมณ์วัยรุ่นอย่างไร และมีคำแนะนำดีๆ อะไรบ้างเพื่อเตรียมกรอกแนวทางแก้ปัญหาในหน้าถัดไป</span>
+                    </div>
+                </div>
+
+                <!-- Study Notes / Fact Cards -->
+                <div class="lg:col-span-5 space-y-6">
+                    <!-- Fact Card 1 -->
+                    <div class="bg-amber-50/60 rounded-2xl p-5 border border-amber-100 card-shadow">
+                        <div class="flex items-center space-x-3 mb-3">
+                            <span class="text-2xl">🧠</span>
+                            <h4 class="font-bold text-amber-950">ทำไมอารมณ์ของป.5 ถึงแกว่ง?</h4>
+                        </div>
+                        <p class="text-amber-900 text-xs leading-relaxed">
+                            ในช่วงอายุ 10-12 ปี ร่างกายจะหลั่งฮอร์โมนเพศเพื่อกระตุ้นให้เติบโต ฮอร์โมนนี้ส่งผลกระตุ้นสมองส่วนอารมณ์ (Amygdala) โดยตรง ทำให้รู้สึกอารมณ์ขึ้นเร็ว โกรธง่าย วิตกกังวล โดยที่สมองส่วนควบคุมสติและการตัดสินใจ (Prefrontal Cortex) ยังเติบโตไม่เต็มที่ จึงทำให้ควบคุมยากขึ้น!
+                        </p>
+                    </div>
+
+                    <!-- Fact Card 2 -->
+                    <div class="bg-emerald-50/60 rounded-2xl p-5 border border-emerald-100 card-shadow">
+                        <div class="flex items-center space-x-3 mb-3">
+                            <span class="text-2xl">⚡</span>
+                            <h4 class="font-bold text-emerald-950">วิธีปลดชนวนระเบิดเมื่อ "หงุดหงิดจัด"</h4>
+                        </div>
+                        <ul class="text-emerald-900 text-xs space-y-2 list-disc pl-4">
+                            <li><strong>กฎ 10 วินาที:</strong> สูดลมหายใจเข้าลึกๆ ค้างไว้ และพรูลมออก นับ 1-10 ก่อนโต้ตอบ</li>
+                            <li><strong>เบี่ยงเบนความสนใจ:</strong> ลุกเดินออกไปดื่มน้ำ หรือหันไปทำกิจกรรมที่สบายใจ</li>
+                            <li><strong>ยอมรับอารมณ์:</strong> บอกตัวเองว่า "ตอนนี้ฉันกำลังโกรธนะ และเป็นเรื่องปกติ แต่โกรธแล้วต้องไม่ทำร้ายจิตใจใคร"</li>
+                        </ul>
+                    </div>
+
+                    <!-- Fact Card 3 -->
+                    <div class="bg-violet-50/60 rounded-2xl p-5 border border-violet-100 card-shadow">
+                        <div class="flex items-center space-x-3 mb-3">
+                            <span class="text-2xl">💖</span>
+                            <h4 class="font-bold text-violet-950">วิธีกู้ความมั่นใจเมื่อ "กังวลมาก"</h4>
+                        </div>
+                        <ul class="text-violet-900 text-xs space-y-2 list-disc pl-4">
+                            <li>การมีสิว มีกลิ่นตัว หรือตัวใหญ่ขึ้น เป็นวิวัฒนาการปกติของมนุษย์ทุกคน</li>
+                            <li>การดูแลสุขอนามัยให้สะอาด เช่น อาบน้ำสระผมบ่อยๆ จะช่วยสร้างความมั่นใจเพิ่มขึ้น</li>
+                            <li>หากไม่สบายใจ ควรระบายหรือปรึกษาพ่อแม่ ครู หรือผู้ใหญ่ที่ไว้วางใจได้</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= PAGE 3: DISCUSSION ================= -->
+        <div id="page-discussion" class="space-y-8 hidden">
+            <div class="bg-white rounded-3xl p-6 md:p-10 border border-indigo-100 card-shadow">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-8 gap-4">
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-extrabold text-indigo-950 flex items-center space-x-2">
+                            <i class="fa-solid fa-comments text-indigo-600"></i>
+                            <span>กระดานพูดคุยแลกเปลี่ยนความคิดเห็น</span>
+                        </h2>
+                        <p class="text-indigo-500 text-sm mt-1">มาร่วมแลกเปลี่ยนคำแนะนำ ประสบการณ์จริง หรือแชร์ไอเดียเพื่อช่วยแก้ปัญหาให้เพื่อนๆ กันเถอะ!</p>
+                    </div>
+                    <span class="bg-purple-100 text-purple-800 text-xs font-bold px-3 py-1.5 rounded-full self-start">
+                        👥 แลกเปลี่ยนแบบ Real-time
+                    </span>
+                </div>
+
+                <!-- Add Comment Form Container -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 mb-8">
+                    <h3 class="font-bold text-indigo-950 mb-4 flex items-center space-x-1.5">
+                        <span>🖊️</span>
+                        <span>ร่วมแสดงความคิดเห็นของนักเรียน:</span>
+                    </h3>
+                    
+                    <form id="comment-form" onsubmit="handlePostComment(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Avatar Selector -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-2">เลือกตัวละครเสมือนจริง (Avatar):</label>
+                                <div class="flex space-x-3">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="avatar" value="🦸‍♂️" class="sr-only peer" checked>
+                                        <span class="text-3xl p-2 bg-white rounded-xl border border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 inline-block hover:scale-105 transform transition-all shadow-sm">🦸‍♂️</span>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="avatar" value="🦸‍♀️" class="sr-only peer">
+                                        <span class="text-3xl p-2 bg-white rounded-xl border border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 inline-block hover:scale-105 transform transition-all shadow-sm">🦸‍♀️</span>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="avatar" value="🧙‍♂️" class="sr-only peer">
+                                        <span class="text-3xl p-2 bg-white rounded-xl border border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 inline-block hover:scale-105 transform transition-all shadow-sm">🧙‍♂️</span>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="avatar" value="🦊" class="sr-only peer">
+                                        <span class="text-3xl p-2 bg-white rounded-xl border border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 inline-block hover:scale-105 transform transition-all shadow-sm">🦊</span>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="avatar" value="🐱" class="sr-only peer">
+                                        <span class="text-3xl p-2 bg-white rounded-xl border border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 inline-block hover:scale-105 transform transition-all shadow-sm">🐱</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- Name / Display Name -->
+                            <div>
+                                <label for="author-name" class="block text-xs font-bold text-slate-700 mb-2">ชื่อผู้แสดงความคิดเห็น / ฉายากู้ใจ:</label>
+                                <input type="text" id="author-name" required placeholder="เช่น ผู้พิทักษ์ใจดวงน้อย หรือ ครูสมศรี" class="w-full bg-white rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-transparent transition-all shadow-sm">
+                            </div>
+                        </div>
+
+                        <!-- Emotion Badge Selector -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-2">เลือกอารมณ์ที่คุณต้องการสื่อถึงเพื่อนในตอนนี้:</label>
+                            <div class="flex flex-wrap gap-2">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="mood_tag" value="😊 กำลังใจเพียบ" class="sr-only peer" checked>
+                                    <span class="text-xs bg-white text-slate-700 border border-slate-200 px-3 py-1.5 rounded-full inline-block peer-checked:bg-emerald-100 peer-checked:text-emerald-900 peer-checked:border-emerald-300 font-medium shadow-sm transition-all">😊 กำลังใจเพียบ</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="mood_tag" value="💡 ข้อเสนอแนะสุดเจ๋ง" class="sr-only peer">
+                                    <span class="text-xs bg-white text-slate-700 border border-slate-200 px-3 py-1.5 rounded-full inline-block peer-checked:bg-amber-100 peer-checked:text-amber-900 peer-checked:border-amber-300 font-medium shadow-sm transition-all">💡 ข้อเสนอแนะสุดเจ๋ง</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="mood_tag" value="💪 สู้นะวัยเรียน" class="sr-only peer">
+                                    <span class="text-xs bg-white text-slate-700 border border-slate-200 px-3 py-1.5 rounded-full inline-block peer-checked:bg-blue-100 peer-checked:text-blue-900 peer-checked:border-blue-300 font-medium shadow-sm transition-all">💪 สู้นะวัยเรียน</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="mood_tag" value="🧘 ใจเย็นๆ คูลๆ" class="sr-only peer">
+                                    <span class="text-xs bg-white text-slate-700 border border-slate-200 px-3 py-1.5 rounded-full inline-block peer-checked:bg-purple-100 peer-checked:text-purple-900 peer-checked:border-purple-300 font-medium shadow-sm transition-all">🧘 ใจเย็นๆ คูลๆ</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Comment Text Area -->
+                        <div>
+                            <label for="comment-text" class="block text-xs font-bold text-slate-700 mb-2">แสดงความคิดเห็น / คำแนะนำถึงข้าวปั้นและใบหม่อน:</label>
+                            <textarea id="comment-text" required rows="3" placeholder="ตัวอย่าง: เสนอแนะวิธีให้ข้าวปั้นลองระบายความโกรธด้วยการไปบีบหมอน หรือระบายในสมุดบันทึกแทนการส่งเสียงดังนะ..." class="w-full bg-white rounded-xl border border-slate-200 p-4 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-transparent transition-all shadow-sm"></textarea>
+                        </div>
+
+                        <div class="flex justify-end">
+                            <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-2.5 rounded-xl text-sm transition-all flex items-center space-x-1.5 shadow-md">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>ส่งคำแนะนำเข้าสู่บอร์ด</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Comments Stream Display -->
+                <div>
+                    <h3 class="font-extrabold text-indigo-950 mb-6 flex items-center justify-between">
+                        <span class="flex items-center space-x-2">
+                            <span>🔥</span>
+                            <span>บอร์ดความคิดเห็นผู้พิทักษ์ใจดวงน้อย</span>
+                        </span>
+                        <span id="comments-count" class="text-xs bg-indigo-100 text-indigo-700 px-2.5 py-1 rounded-md font-extrabold">0 ข้อความ</span>
+                    </h3>
+                    
+                    <div id="comments-container" class="space-y-4 max-h-[500px] overflow-y-auto pr-2">
+                        <!-- Standard dynamic comment insertions go here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= PAGE 4: SOLUTION FORM ================= -->
+        <div id="page-solution" class="space-y-8 hidden">
+            <div class="bg-white rounded-3xl p-6 md:p-10 border border-indigo-100 card-shadow">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-8 gap-4 border-b border-slate-100 pb-6">
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-extrabold text-indigo-950 flex items-center space-x-2">
+                            <i class="fa-solid fa-lightbulb text-indigo-600"></i>
+                            <span>แบบเสนอทางเลือกแก้ปัญหา: คู่มือกู้ใจสู้อารมณ์แปรปรวน</span>
+                        </h2>
+                        <p class="text-indigo-500 text-sm mt-1">จงออกแบบคู่มือเพื่อแก้ปัญหาของข้าวปั้นและใบหม่อน และพิมพ์ข้อเสนอของคุณเพื่อให้เป็นแนวทางช่วยเหลือเพื่อนๆ</p>
+                    </div>
+                    <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1.5 rounded-full self-start">
+                        🌟 ภารกิจรับคะแนน PBL
+                    </span>
+                </div>
+
+                <!-- Solution Form -->
+                <form id="pbl-form" onsubmit="handlePostSolution(event)" class="space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Student Name -->
+                        <div>
+                            <label for="student-name" class="block text-sm font-bold text-slate-800 mb-1.5">ชื่อ-นามสกุล นักเรียน:</label>
+                            <input type="text" id="student-name" required placeholder="ด.ช. พิทักษ์อารมณ์ ปลอดโปร่ง" class="w-full bg-slate-50 rounded-xl border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-transparent transition-all shadow-inner">
+                        </div>
+                        <!-- Student Class -->
+                        <div>
+                            <label for="student-no" class="block text-sm font-bold text-slate-800 mb-1.5">เลขที่ / ห้องเรียน:</label>
+                            <input type="text" id="student-no" required placeholder="เลขที่ 5 ป.5/1" class="w-full bg-slate-50 rounded-xl border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-transparent transition-all shadow-inner">
+                        </div>
+                    </div>
+
+                    <hr class="border-slate-100">
+
+                    <!-- Question Blocks -->
+                    <div class="space-y-6">
+                        <!-- Q1 -->
+                        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200">
+                            <h3 class="font-extrabold text-indigo-950 mb-3 flex items-start space-x-2">
+                                <span class="bg-indigo-600 text-white rounded-lg w-6 h-6 flex items-center justify-center text-xs mt-0.5">1</span>
+                                <span>สาเหตุหลักที่ทำให้นักเรียนชั้น ป.5 มีอารมณ์แปรปรวน วิตกกังวล และหงุดหงิดง่ายคืออะไร?</span>
+                            </h3>
+                            <textarea id="sol-q1" required rows="3" placeholder="อธิบายสาเหตุที่เกิดจากการเปลี่ยนแปลงทางร่างกายและฮอร์โมน รวมถึงสิ่งแวดล้อมที่ผลกระทบต่ออารมณ์..." class="w-full bg-white rounded-xl border border-slate-200 p-4 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-transparent transition-all shadow-sm"></textarea>
+                        </div>
+
+                        <!-- Q2: Action guide for Khaopan -->
+                        <div class="bg-red-50/20 rounded-2xl p-6 border border-red-100">
+                            <h3 class="font-extrabold text-red-950 mb-3 flex items-start space-x-2">
+                                <span class="bg-red-600 text-white rounded-lg w-6 h-6 flex items-center justify-center text-xs mt-0.5">2</span>
+                                <span>จงบอกวิธีการ "ควบคุมสติ" และ "ลดความหงุดหงิด" ให้กับ ข้าวปั้น (ยกตัวอย่างอย่างน้อย 3 วิธีการปฏิบัติจริง)</span>
+                            </h3>
+                            <textarea id="sol-q2" required rows="3" placeholder="เช่น 1. ให้สูดหายใจเข้าลึกๆ ค้างไว้ 2. ลุกออกจากห้องไปตักน้ำดื่ม..." class="w-full bg-white rounded-xl border border-slate-200 p-4 text-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all shadow-sm"></textarea>
+                        </div>
+
+                        <!-- Q3: Action guide for Baimon -->
+                        <div class="bg-sky-50/20 rounded-2xl p-6 border border-sky-100">
+                            <h3 class="font-extrabold text-sky-950 mb-3 flex items-start space-x-2">
+                                <span class="bg-sky-600 text-white rounded-lg w-6 h-6 flex items-center justify-center text-xs mt-0.5">3</span>
+                                <span>จงเสนอแนวทางการเพิ่ม "ความมั่นใจในตนเอง" และปรับปรุงสติอารมณ์เรื่องความวิตกกังวลให้แก่ ใบหม่อน</span>
+                            </h3>
+                            <textarea id="sol-q3" required rows="3" placeholder="เช่น แนะนำให้ดูแลสุขอนามัย ร่างกายสะอาด พูดคุยปรึกษาพ่อแม่หรือเขียนระบายอารมณ์..." class="w-full bg-white rounded-xl border border-slate-200 p-4 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition-all shadow-sm"></textarea>
+                        </div>
+
+                        <!-- Q4: Student's personal plan -->
+                        <div class="bg-emerald-50/20 rounded-2xl p-6 border border-emerald-100">
+                            <h3 class="font-extrabold text-emerald-950 mb-3 flex items-start space-x-2">
+                                <span class="bg-emerald-600 text-white rounded-lg w-6 h-6 flex items-center justify-center text-xs mt-0.5">4</span>
+                                <span>ตัวนักเรียนเอง จะนำข้อคิดความรู้ไปปฏิบัติตนอย่างไรหากรู้สึกว่าเริ่มมี 'พายุอารมณ์' เกิดขึ้นในชีวิตประจำวัน?</span>
+                            </h3>
+                            <textarea id="sol-q4" required rows="3" placeholder="บอกแผนป้องกันและวิธีการควบคุมอารมณ์ตนเอง เพื่อรักษาความสัมพันธ์อันดีกับคนรอบข้าง..." class="w-full bg-white rounded-xl border border-slate-200 p-4 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all shadow-sm"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end pt-4">
+                        <button type="submit" class="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-extrabold px-10 py-4 rounded-full text-base transition-all hover:scale-105 transform shadow-lg flex items-center space-x-2">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span>บันทึกและดาวน์โหลดคู่มือพิทักษ์ใจ</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Saved solution cards to display on this page after submitting -->
+                <div id="solution-output" class="hidden mt-10 p-6 rounded-2xl border-2 border-indigo-200 bg-indigo-50/30">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs bg-indigo-600 text-white font-bold px-2 py-1 rounded">บันทึกสำเร็จ</span>
+                        <button onclick="window.print()" class="text-xs text-indigo-700 hover:underline"><i class="fa-solid fa-print"></i> พิมพ์เอกสารการแก้ปัญหานี้</button>
+                    </div>
+                    <div id="solution-content" class="text-slate-800 text-sm space-y-3">
+                        <!-- Dynamic output from submitted form -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= PAGE 5: ASSESSMENT ================= -->
+        <div id="page-assessment" class="space-y-8 hidden">
+            <!-- Section 1: Rubrics Table -->
+            <div class="bg-white rounded-3xl p-6 md:p-10 border border-indigo-100 card-shadow">
+                <div class="flex items-center space-x-3 mb-6">
+                    <span class="text-3xl">📊</span>
+                    <h2 class="text-2xl font-extrabold text-indigo-950">เกณฑ์การประเมินผลลัพธ์การเรียนรู้แบบแก้ปัญหา (PBL Rubrics)</h2>
+                </div>
+
+                <div class="overflow-x-auto rounded-2xl border border-indigo-100 shadow-sm">
+                    <table class="w-full border-collapse text-left text-sm text-slate-700">
+                        <thead class="bg-indigo-600 text-white">
+                            <tr>
+                                <th scope="col" class="px-6 py-4 font-bold rounded-tl-xl text-xs md:text-sm">หัวข้อเกณฑ์</th>
+                                <th scope="col" class="px-4 py-4 font-bold text-xs md:text-sm">ระดับยอดเยี่ยม (4)</th>
+                                <th scope="col" class="px-4 py-4 font-bold text-xs md:text-sm">ระดับดี (3)</th>
+                                <th scope="col" class="px-4 py-4 font-bold text-xs md:text-sm">ระดับพอใช้ (2)</th>
+                                <th scope="col" class="px-4 py-4 font-bold rounded-tr-xl text-xs md:text-sm text-center">ต้องปรับปรุง (1)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 bg-white">
+                            <tr class="hover:bg-indigo-50/20 transition-all">
+                                <td class="px-6 py-4 font-bold text-indigo-950 text-xs md:text-sm">1. ความถูกต้องของเนื้อหาและการแปรปรวนฮอร์โมน</td>
+                                <td class="px-4 py-4 text-xs">ระบุสาเหตุชีวภาพ เรื่องฮอร์โมนและการเปลี่ยนแปลง ป.5 ได้ครบถ้วนถูกต้องอย่างดี</td>
+                                <td class="px-4 py-4 text-xs">ระบุสาเหตุฮอร์โมนได้ค่อนข้างถูกต้องเป็นส่วนใหญ่ ขาดรายละเอียดเล็กน้อย</td>
+                                <td class="px-4 py-4 text-xs">ระบุสาเหตุฮอร์โมนได้บ้างบางส่วน แต่ยังไม่ชัดเจนหรือถูกต้องนัก</td>
+                                <td class="px-4 py-4 text-xs text-center text-red-500">ไม่สามารถเขียนอธิบายสาเหตุการเปลี่ยนแปลงอารมณ์ได้</td>
+                            </tr>
+                            <tr class="hover:bg-indigo-50/20 transition-all">
+                                <td class="px-6 py-4 font-bold text-indigo-950 text-xs md:text-sm">2. ความคิดสร้างสรรค์ในการออกแบบวิธีแก้ปัญหา</td>
+                                <td class="px-4 py-4 text-xs">เสนอวิธีแก้ปัญหาให้เพื่อนได้อย่างเหมาะสมมากถึง 3 วิธีขึ้นไป นำไปประยุกต์ใช้งานได้จริง</td>
+                                <td class="px-4 py-4 text-xs">เสนอวิธีแก้ปัญหาได้ 2 วิธีที่ปฏิบัติได้จริง และสมเหตุสมผลพอควร</td>
+                                <td class="px-4 py-4 text-xs">เสนอวิธีแก้ปัญหาได้ 1 วิธี หรือวิธีการส่วนใหญ่ยังปฏิบัติได้ยากในชีวิตจริง</td>
+                                <td class="px-4 py-4 text-xs text-center text-red-500">ไม่มีแนวทางข้อเสนอแนะในการแก้ไขปัญหาอารมณ์เลย</td>
+                            </tr>
+                            <tr class="hover:bg-indigo-50/20 transition-all">
+                                <td class="px-6 py-4 font-bold text-indigo-950 text-xs md:text-sm">3. การปฏิสัมพันธ์และการแลกเปลี่ยนความคิดเห็น</td>
+                                <td class="px-4 py-4 text-xs">ร่วมเขียนความเห็นบอร์ด เคารพความเห็นผู้อื่น และสร้างแรงบันดาลใจเชิงบวกให้กลุ่มเพื่อน</td>
+                                <td class="px-4 py-4 text-xs">ร่วมเขียนบอร์ดความเห็น มีข้อแนะนำดีๆ แต่ยังไม่มีส่วนร่วมโต้ตอบกับคนอื่น</td>
+                                <td class="px-4 py-4 text-xs">ร่วมเขียนบอร์ดความเห็นที่สั้นมาก หรือมีส่วนร่วมแต่ไม่ได้เกี่ยวโยงกับเนื้อหาตรงๆ</td>
+                                <td class="px-4 py-4 text-xs text-center text-red-500">ไม่ได้มีส่วนร่วมในกิจกรรมบอร์ดพูดคุยแลกเปลี่ยนใดๆ</td>
+                            </tr>
+                            <tr class="hover:bg-indigo-50/20 transition-all">
+                                <td class="px-6 py-4 font-bold text-indigo-950 text-xs md:text-sm">4. การคิดวิเคราะห์และสะท้อนผลต่อชีวิตตนเอง</td>
+                                <td class="px-4 py-4 text-xs">สามารถวิเคราะห์อารมณ์ของตน และวางเป้าหมายพฤติกรรมในอนาคตได้อย่างชัดเจน</td>
+                                <td class="px-4 py-4 text-xs">วางเป้าหมายการควบคุมอารมณ์ตนเองได้ดี แต่อาจกว้างไปบ้างขาดการลงมือปฏิบัติจริง</td>
+                                <td class="px-4 py-4 text-xs">สะท้อนผลเกี่ยวกับตัวเองได้สั้นๆ แต่ไม่ชัดเจนเรื่องเป้าหมายพัฒนาอารมณ์ตนเอง</td>
+                                <td class="px-4 py-4 text-xs text-center text-red-500">ไม่เขียนแนวคิดในการสะท้อนผลหรือพัฒนาพฤติกรรมตนเองเลย</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Section 2: Interactive Self-Assessment Quiz -->
+            <div class="bg-white rounded-3xl p-6 md:p-10 border border-indigo-100 card-shadow">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-8 gap-4 pb-6 border-b border-slate-100">
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-extrabold text-indigo-950 flex items-center space-x-2">
+                            <i class="fa-solid fa-clipboard-check text-indigo-600"></i>
+                            <span>การประเมินตนเองเชิงโต้ตอบ (EQ Check Quiz)</span>
+                        </h2>
+                        <p class="text-indigo-500 text-sm mt-1">มาประเมินพฤติกรรมตนเองกันว่า มีความพร้อมด้านการรับมือและควบคุมอารมณ์มากน้อยเพียงใด</p>
+                    </div>
+                    <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-3 py-1.5 rounded-full self-start">
+                        🧠 แบบวัดดัชนีสุขภาพจิตเบื้องต้น
+                    </span>
+                </div>
+
+                <!-- Interactive EQ Quiz -->
+                <div class="space-y-6">
+                    <!-- Q1 -->
+                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200">
+                        <p class="font-bold text-indigo-950 mb-3 text-sm md:text-base">1. เมื่อนักเรียนรู้สึกโกรธหรือหงุดหงิดจากการถูกขัดใจ นักเรียนมีแนวโน้มจะทำสิ่งใดมากที่สุด?</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <button onclick="selectEQScore(1, 3, this)" class="eq-btn-1 py-3 px-4 bg-white border border-slate-200 rounded-xl text-xs hover:border-indigo-500 text-left transition-all">
+                                🟢 สูดหายใจลึกๆ และเดินออกไปสงบสติอารมณ์ (3 คะแนน)
+                            </button>
+                            <button onclick="selectEQScore(1, 2, this)" class="eq-btn-1 py-3 px-4 bg-white border border-slate-200 rounded-xl text-xs hover:border-indigo-500 text-left transition-all">
+                                🟡 บ่นพึมพำคนเดียว หรือแสดงสีหน้าบึ้งตึง (2 คะแนน)
+                            </button>
+                            <button onclick="selectEQScore(1, 1, this)" class="eq-btn-1 py-3 px-4 bg-white border border-slate-200 rounded-xl text-xs hover:border-indigo-500 text-left transition-all">
+                                🔴 ตวาดเสียงดัง ปิดประตูกระแทก หรือปาของ (1 คะแนน)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200">
+                        <p class="font-bold text-indigo-950 mb-3 text-sm md:text-base">2. หากมีเพื่อนมาพูดล้อเลียนหรือแซวเรื่องรูปร่าง หน้าตา หรือสิวที่กำลังขึ้น นักเรียนจะจัดการอย่างไร?</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <button onclick="selectEQScore(2, 3, this)" class="eq-btn-2 py-3 px-4 bg-white border border-slate-200 rounded-xl text-xs hover:border-indigo-500 text-left transition-all">
+                                🟢 ยอมรับอารมณ์ กังวลได้ แต่บอกตัวเองว่าเป็นธรรมชาติของวัย และปรึกษาผู้ใหญ่ (3 คะแนน)
+                            </button>
+                            <button onclick="selectEQScore(2, 2, this)" class="eq-btn-2 py-3 px-4 bg-white border border-slate-200 rounded-xl text-xs hover:border-indigo-500 text-left transition-all">
+                                🟡 ร้องไห้ แอบไปอยู่ในห้องน้ำเงียบๆ ขังตนเองในความเศร้า (2 คะแนน)
+                            </button>
+                            <button onclick="selectEQScore(2, 1, this)" class="eq-btn-2 py-3 px-4 bg-white border border-slate-200 rounded-xl text-xs hover:border-indigo-500 text-left transition-all">
+                                🔴 เกลียดเพื่อน ชวนทะเลาะ และคิดด่ากลับด้วยคำก้าวร้าว (1 คะแนน)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200">
+                        <p class="font-bold text-indigo-950 mb-3 text-sm md:text-base">3. ถ้ารู้สึกสอบตก หรือได้เกรดน้อยลงกว่าเดิมมาก นักเรียนยอมรับและปฏิบัติอย่างไร?</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <button onclick="selectEQScore(3, 3, this)" class="eq-btn-3 py-3 px-4 bg-white border border-slate-200 rounded-xl text-xs hover:border-indigo-500 text-left transition-all">
+                                🟢 ยอมรับความผิดพลาด รู้สึกเศร้าได้แต่จะหาข้อผิดพลาดและเริ่มต้นทบทวนใหม่ (3 คะแนน)
+                            </button>
+                            <button onclick="selectEQScore(3, 2, this)" class="eq-btn-3 py-3 px-4 bg-white border border-slate-200 rounded-xl text-xs hover:border-indigo-500 text-left transition-all">
+                                🟡 นั่งท้อแท้ คิดว่าตัวเองโง่ ไม่มีความสุข และหมดแรงทำการบ้านสิ่งอื่นไปนาน (2 คะแนน)
+                            </button>
+                            <button onclick="selectEQScore(3, 1, this)" class="eq-btn-3 py-3 px-4 bg-white border border-slate-200 rounded-xl text-xs hover:border-indigo-500 text-left transition-all">
+                                🔴 ปาใบเกรดทิ้ง หรือแกล้งทำเป็นฉีกทิ้ง แสร้งทำเป็นไม่สนใจและไม่ต้องการคุยกับใคร (1 คะแนน)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button / Result Output -->
+                <div class="mt-8 flex flex-col md:flex-row items-center justify-between gap-4 border-t border-slate-100 pt-6">
+                    <button onclick="calculateEQ()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-8 py-3.5 rounded-full transition-all shadow-md">
+                        🔥 คำนวณความเข้าใจและระดับ EQ
+                    </button>
+                    
+                    <div id="eq-result" class="hidden p-4 rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-950 max-w-xl text-xs md:text-sm leading-relaxed">
+                        <!-- Dynamic output from script -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-indigo-950 text-indigo-200 border-t border-indigo-900 py-6 text-center text-xs mt-auto">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="font-bold">© 2026 Mindset Heroes - เครือข่ายการเรียนรู้สุขศึกษาระดับประถมศึกษาปีที่ 5</p>
+            <p class="text-indigo-400 mt-1">ออกแบบสำหรับการเรียนการสอนเชิงวิเคราะห์ปัญหา (Problem-Based Learning) แบบโต้ตอบเต็มรูปแบบ</p>
+        </div>
+    </footer>
+
+    <!-- Application Scripts -->
+    <script>
+        // Global State variables
+        let selectedAnswers = { 1: 0, 2: 0, 3: 0 };
+        
+        // Mock default comments for Discussion Board
+        const defaultComments = [
+            {
+                id: 1,
+                author: "ผู้พิทักษ์สายรุ้ง ป.5/2",
+                avatar: "🦸‍♀️",
+                moodTag: "😊 กำลังใจเพียบ",
+                comment: "เราขอแนะนำให้ข้าวปั้นลองดื่มน้ำเย็นแก้วใหญ่ทันทีที่เริ่มหงุดหงิดนะ น้ำช่วยดับพายุไฟในอารมณ์ได้ดีมากๆ เลย ลองแล้วใช้ได้ผลดีจริงจ้า!",
+                timestamp: "เมื่อ 2 ชั่วโมงที่แล้ว"
+            },
+            {
+                id: 2,
+                author: "พี่สิงโตคูลดาวน์",
+                avatar: "🦁",
+                moodTag: "🧘 ใจเย็นๆ คูลๆ",
+                comment: "สำหรับใบหม่อนนะคะ สิวขึ้นเนี่ยเป็นเรื่องธรรมดาของมนุษย์เราเลยค่ะ พี่แนะนำว่าให้ล้างหน้าให้สะอาด พักผ่อนให้พอ และถ้ากังวลใจก็ลองปรึกษาคุณพยาบาลที่โรงเรียนได้เสมอน้า!",
+                timestamp: "เมื่อวานนี้"
+            }
+        ];
+
+        // On document load, initialize data
+        window.addEventListener('load', () => {
+            // Load comments from localStorage if available, otherwise write default comments
+            if (!localStorage.getItem('mindset_comments')) {
+                localStorage.setItem('mindset_comments', JSON.stringify(defaultComments));
+            }
+            renderComments();
+        });
+
+        // Tab Switching Logic
+        function switchTab(tabName) {
+            // Hide all pages
+            document.getElementById('page-home').classList.add('hidden');
+            document.getElementById('page-resources').classList.add('hidden');
+            document.getElementById('page-discussion').classList.add('hidden');
+            document.getElementById('page-solution').classList.add('hidden');
+            document.getElementById('page-assessment').classList.add('hidden');
+
+            // Remove active style from all tabs
+            document.getElementById('tab-home').className = "text-indigo-600 hover:bg-indigo-50 flex items-center space-x-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200";
+            document.getElementById('tab-resources').className = "text-indigo-600 hover:bg-indigo-50 flex items-center space-x-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200";
+            document.getElementById('tab-discussion').className = "text-indigo-600 hover:bg-indigo-50 flex items-center space-x-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200";
+            document.getElementById('tab-solution').className = "text-indigo-600 hover:bg-indigo-50 flex items-center space-x-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200";
+            document.getElementById('tab-assessment').className = "text-indigo-600 hover:bg-indigo-50 flex items-center space-x-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200";
+
+            // Show selected page
+            document.getElementById('page-' + tabName).classList.remove('hidden');
+
+            // Apply active class
+            document.getElementById('tab-' + tabName).className = "active-tab flex items-center space-x-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200";
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Render comments function
+        function renderComments() {
+            const commentsContainer = document.getElementById('comments-container');
+            const commentsCount = document.getElementById('comments-count');
+            const localData = JSON.parse(localStorage.getItem('mindset_comments')) || [];
+            
+            commentsCount.innerText = localData.length + " ข้อความ";
+            commentsContainer.innerHTML = '';
+
+            localData.forEach(item => {
+                const commentHTML = `
+                    <div class="bg-white border border-slate-100 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all">
+                        <div class="flex items-start justify-between">
+                            <div class="flex items-center space-x-3 mb-3">
+                                <span class="text-3xl">${item.avatar || '🦸‍♂️'}</span>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-sm">${item.author}</h4>
+                                    <span class="inline-block text-[10px] text-slate-400 font-medium">${item.timestamp || 'เพิ่งเข้ามา'}</span>
+                                </div>
+                            </div>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full ${
+                                item.moodTag.includes('กำลังใจ') ? 'bg-emerald-50 text-emerald-800 border border-emerald-100' :
+                                item.moodTag.includes('ข้อเสนอ') ? 'bg-amber-50 text-amber-800 border border-amber-100' :
+                                item.moodTag.includes('สู้') ? 'bg-blue-50 text-blue-800 border border-blue-100' : 'bg-purple-50 text-purple-800 border border-purple-100'
+                            }">${item.moodTag}</span>
+                        </div>
+                        <p class="text-slate-700 text-xs md:text-sm leading-relaxed mt-2 pl-1">${item.comment}</p>
+                    </div>
+                `;
+                commentsContainer.insertAdjacentHTML('afterbegin', commentHTML);
+            });
+        }
+
+        // Post Comment Action
+        function handlePostComment(event) {
+            event.preventDefault();
+            const avatar = document.querySelector('input[name="avatar"]:checked').value;
+            const author = document.getElementById('author-name').value.trim();
+            const moodTag = document.querySelector('input[name="mood_tag"]:checked').value;
+            const commentText = document.getElementById('comment-text').value.trim();
+
+            if (!author || !commentText) return;
+
+            const newComment = {
+                id: Date.now(),
+                author: author,
+                avatar: avatar,
+                moodTag: moodTag,
+                comment: commentText,
+                timestamp: "เมื่อสักครู่"
+            };
+
+            const comments = JSON.parse(localStorage.getItem('mindset_comments')) || [];
+            comments.push(newComment);
+            localStorage.setItem('mindset_comments', JSON.stringify(comments));
+
+            // Reset Input
+            document.getElementById('author-name').value = '';
+            document.getElementById('comment-text').value = '';
+
+            // Render and notify
+            renderComments();
+            
+            // Auto smooth scroll to comments container to show feedback
+            document.getElementById('comments-count').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Post PBL Solution
+        function handlePostSolution(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('student-name').value.trim();
+            const no = document.getElementById('student-no').value.trim();
+            const q1 = document.getElementById('sol-q1').value.trim();
+            const q2 = document.getElementById('sol-q2').value.trim();
+            const q3 = document.getElementById('sol-q3').value.trim();
+            const q4 = document.getElementById('sol-q4').value.trim();
+
+            const outputDiv = document.getElementById('solution-output');
+            const contentDiv = document.getElementById('solution-content');
+
+            contentDiv.innerHTML = `
+                <div class="p-6 bg-white rounded-xl border border-indigo-100 space-y-4 shadow-sm">
+                    <div class="text-center pb-3 border-b border-dashed border-indigo-200">
+                        <h4 class="text-xl font-extrabold text-indigo-950">🏆 คู่มือกู้ใจสู้อารมณ์แปรปรวน (Mindset Hero Guide)</h4>
+                        <p class="text-xs text-indigo-600 mt-1">เจ้าของผลงาน: <strong>${name}</strong> | ห้อง/เลขที่: <strong>${no}</strong></p>
+                    </div>
+                    <div>
+                        <h5 class="font-extrabold text-indigo-900 mb-1 text-xs md:text-sm">💬 สาเหตุการเปลี่ยนแปลงทางอารมณ์วัย ป.5:</h5>
+                        <p class="text-slate-700 text-xs pl-2 bg-slate-50 p-2.5 rounded-lg border border-slate-100 leading-relaxed">${q1}</p>
+                    </div>
+                    <div>
+                        <h5 class="font-extrabold text-indigo-900 mb-1 text-xs md:text-sm">🔥 แนวทางคุมสติลดหงุดหงิด (ช่วยข้าวปั้น):</h5>
+                        <p class="text-slate-700 text-xs pl-2 bg-slate-50 p-2.5 rounded-lg border border-slate-100 leading-relaxed">${q2}</p>
+                    </div>
+                    <div>
+                        <h5 class="font-extrabold text-indigo-900 mb-1 text-xs md:text-sm">💖 แนวทางคืนมั่นใจให้ใจสู้ (ช่วยใบหม่อน):</h5>
+                        <p class="text-slate-700 text-xs pl-2 bg-slate-50 p-2.5 rounded-lg border border-slate-100 leading-relaxed">${q3}</p>
+                    </div>
+                    <div>
+                        <h5 class="font-extrabold text-indigo-900 mb-1 text-xs md:text-sm">🧘 แนวทางสยบพายุอารมณ์ในชีวิตตนเอง:</h5>
+                        <p class="text-slate-700 text-xs pl-2 bg-slate-50 p-2.5 rounded-lg border border-slate-100 leading-relaxed">${q4}</p>
+                    </div>
+                </div>
+            `;
+
+            outputDiv.classList.remove('hidden');
+            outputDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Selection of EQ Questions
+        function selectEQScore(questionNum, scoreValue, element) {
+            selectedAnswers[questionNum] = scoreValue;
+            
+            // Reset all buttons in this class
+            const btns = document.querySelectorAll('.eq-btn-' + questionNum);
+            btns.forEach(btn => {
+                btn.className = `eq-btn-${questionNum} py-3 px-4 bg-white border border-slate-200 rounded-xl text-xs hover:border-indigo-500 text-left transition-all`;
+            });
+
+            // Highlight selected button
+            if (scoreValue === 3) {
+                element.className = `eq-btn-${questionNum} py-3 px-4 bg-emerald-100 text-emerald-900 border-2 border-emerald-500 rounded-xl text-xs text-left transition-all font-bold`;
+            } else if (scoreValue === 2) {
+                element.className = `eq-btn-${questionNum} py-3 px-4 bg-amber-100 text-amber-900 border-2 border-amber-500 rounded-xl text-xs text-left transition-all font-bold`;
+            } else {
+                element.className = `eq-btn-${questionNum} py-3 px-4 bg-red-100 text-red-900 border-2 border-red-500 rounded-xl text-xs text-left transition-all font-bold`;
+            }
+        }
+
+        // Calculate and display result EQ
+        function calculateEQ() {
+            const sum = selectedAnswers[1] + selectedAnswers[2] + selectedAnswers[3];
+            const resultBox = document.getElementById('eq-result');
+            
+            // Validation check
+            if (selectedAnswers[1] === 0 || selectedAnswers[2] === 0 || selectedAnswers[3] === 0) {
+                resultBox.className = "p-4 rounded-xl border border-red-200 bg-red-50 text-red-950 max-w-xl text-xs leading-relaxed";
+                resultBox.innerHTML = `⚠️ กรุณาทำแบบทดสอบให้ครบถ้วนทั้ง 3 ข้อเพื่อนำไปแสดงผลคะแนนและรับเกียรติบัตรจำลองนะครับ`;
+                resultBox.classList.remove('hidden');
+                resultBox.scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+
+            let responseText = "";
+            let medal = "";
+
+            if (sum === 9) {
+                medal = "🏆 ระดับ: สุดยอดผู้เชี่ยวชาญวัยใส (ระดับดีเยี่ยม)";
+                responseText = "ยินดีด้วยครับ! คุณมีความฉลาดทางอารมณ์สูงมาก มีวิธีเอาตัวรอดจากการครอบงำของฮอร์โมนอารมณ์ คุมสติ และมองปัญหาเชิงบวกได้ถูกต้องมาก สามารถเป็นตัวอย่างชั้นยอดแก่ข้าวปั้นและใบหม่อน และพร้อมเติบโตเป็นวัยรุ่นที่มีความสุขสมบูรณ์ดี!";
+                resultBox.className = "p-5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-950 max-w-xl text-xs md:text-sm leading-relaxed";
+            } else if (sum >= 6) {
+                medal = "🥈 ระดับ: ฮีโร่ผู้พิทักษ์ฝึกหัด (ระดับปานกลาง)";
+                responseText = "ยอดเยี่ยม! คุณเข้าใจการทำงานอารมณ์ค่อนข้างดีทีเดียว มีทางออกเพื่อช่วยควบคุมสติบางส่วน แต่บางครั้งความกังวลหรือการตอบสนองที่หงุดหงิดอาจจะแสดงออกมาบ้างเป็นธรรมดา ลองหมั่นเตือนสติตนเองบ่อยๆ คุณกำลังทำได้ดีแล้วจ้า!";
+                resultBox.className = "p-5 rounded-xl border border-amber-200 bg-amber-50 text-amber-950 max-w-xl text-xs md:text-sm leading-relaxed";
+            } else {
+                medal = "🥉 ระดับ: ผู้กล้าแสวงหาใจ (ควรฝึกหัดเพิ่ม)";
+                responseText = "ไม่เป็นไรนะ! เป็นธรรมดาที่เมื่อร่างกายเริ่มแปรปรวน เราก็อาจรับมือความรู้สึกเศร้าหรือหงุดหงิดได้ลำบาก พยายามปรึกษาพ่อแม่ ครู หรือผู้ใหญ่ แนะนำให้อ่านเนื้อหาและชมวิดีโอในหมวดแหล่งเรียนรู้เพื่อฝึกความเข้าใจและพัฒนาอารมณ์ของตนเองไปทีละก้าวกันเถอะ!";
+                resultBox.className = "p-5 rounded-xl border border-red-200 bg-red-50 text-red-950 max-w-xl text-xs md:text-sm leading-relaxed";
+            }
+
+            resultBox.innerHTML = `
+                <div class="space-y-2">
+                    <p class="font-extrabold text-base text-indigo-900">${medal}</p>
+                    <p class="font-bold text-xs">คุณได้รับคะแนน EQ: ${sum} / 9 คะแนน</p>
+                    <p class="leading-relaxed text-slate-700">${responseText}</p>
+                </div>
+            `;
+            
+            resultBox.classList.remove('hidden');
+            resultBox.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
